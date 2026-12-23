@@ -30,7 +30,7 @@
       "name": "Receive Sales Email",
       "credentials": {
         "gmailOAuth2": {
-          "id": "2gRzDbFZ7qoelupF",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "Gmail account"
         }
       }
@@ -90,7 +90,7 @@
       "name": "Write Audit Log",
       "credentials": {
         "mySql": {
-          "id": "5QsgS2sKrZ8bw19M",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "MySQL account"
         }
       }
@@ -173,7 +173,7 @@
       "name": "Sync to MySQL Warehouse",
       "credentials": {
         "mySql": {
-          "id": "5QsgS2sKrZ8bw19M",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "MySQL account"
         }
       }
@@ -187,13 +187,13 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer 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"
+              "value": "Bearer YOUR_GROQ_API_KEY"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are Shehab Elbatanouny, a Senior Business Analyst at Honda. Your job is to analyze daily sales data and write a professional, executive-level daily briefing email to the Regional Manager.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Here is the sales data for today:\\n- Total Revenue: USD {{$json.sum_On_Road_Price}}\\n- Total Motorcycles Sold: {{$json.count_Order_ID}} units.\\n\\nPlease write a short, insightful email (max 3 paragraphs). Acknowledge the numbers, provide a brief positive perspective on this volume, and suggest one strategic action for the team tomorrow to maintain momentum. Use a professional corporate tone and make sure to sign off the email with your name and title.\"\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are an automated sales reporting assistant. Your job is to analyze daily sales data and write a professional, executive-level daily briefing email to the Regional Manager.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Here is the sales data for today:\\n- Total Revenue: USD {{$json.sum_On_Road_Price}}\\n- Total Motorcycles Sold: {{$json.count_Order_ID}} units.\\n\\nPlease write a short, insightful email (max 3 paragraphs). Acknowledge the numbers, provide a brief positive perspective on this volume, and suggest one strategic action for the team tomorrow to maintain momentum. Use a professional corporate tone and sign off the email as 'Automated Sales Report'.\"\n    }\n  ]\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -208,8 +208,8 @@
     },
     {
       "parameters": {
-        "fromEmail": "shehapsherif11@gmail.com",
-        "toEmail": "shehapsherif11@gmail.com",
+        "fromEmail": "your_email@example.com",
+        "toEmail": "your_email@example.com",
         "subject": "Daily AI Insights: Honda Sales Briefing",
         "emailFormat": "text",
         "text": "={{ $json.choices[0].message.content }}",
@@ -228,7 +228,7 @@
       "webhookId": "382ea727-d8c8-4e4f-bd8d-7b9eb7030f84",
       "credentials": {
         "smtp": {
-          "id": "duk6Tdw1vgQKWlmv",
+          "id": "YOUR_CREDENTIAL_ID",
           "name": "SMTP account"
         }
       }
@@ -313,17 +313,13 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
   "versionId": "d615efa0-366e-4234-b186-f48087499dfd",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "33d942ba7073ca8db605ef5f3e16a2b6a189b01ec3f966238ca51f47588302ea"
-  },
   "id": "rjxaY5UuPwUrT2Et",
   "tags": []
 }
